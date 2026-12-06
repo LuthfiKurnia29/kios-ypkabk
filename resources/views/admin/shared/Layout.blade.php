@@ -24,6 +24,7 @@
             request()->routeIs('admin.categories.*') => 'Kategori Produk',
             request()->routeIs('admin.purchases.*') => 'Pesanan',
             request()->routeIs('admin.donations.*') => 'Donasi Masuk',
+            request()->routeIs('admin.payment-settings.*') => 'Metode Pembayaran',
             request()->routeIs('admin.reports.income') => 'Laporan Pemasukan',
             request()->routeIs('admin.reports.*') => 'Laporan Pengeluaran',
             request()->routeIs('admin.messages.*') => 'Pesan Masuk',

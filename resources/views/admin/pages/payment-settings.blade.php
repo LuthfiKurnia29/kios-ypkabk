@@ -3,7 +3,7 @@
 @section('title', 'Metode Pembayaran')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6 pb-6">
 
     {{-- Page Header --}}
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -61,54 +61,54 @@
         @csrf
         @method('PUT')
 
-        <div class="border-b border-gray-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+        <div class="border-b border-gray-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <h3 class="text-base font-bold text-gray-900">QRIS Dinamis (EMVCo Nasional)</h3>
                     <p class="text-xs text-gray-500 mt-0.5">Mendukung pembayaran instan melalui aplikasi Mobile Banking dan E-Wallet.</p>
                 </div>
             </div>
 
             {{-- Sakelar Status QRIS --}}
-            <label class="relative inline-flex items-center cursor-pointer select-none">
-                <input type="checkbox" name="payment_qris_enabled" value="1" class="sr-only peer" {{ $qrisEnabled ? 'checked' : '' }}>
-                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-                <span class="ml-3 text-xs font-bold {{ $qrisEnabled ? 'text-primary' : 'text-gray-400' }}">
+            <label class="relative inline-flex items-center gap-3 cursor-pointer select-none shrink-0 self-start sm:self-auto">
+                <input type="checkbox" name="payment_qris_enabled" value="1" class="peer absolute opacity-0 w-0 h-0" {{ $qrisEnabled ? 'checked' : '' }}>
+                <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                <span class="text-xs font-bold {{ $qrisEnabled ? 'text-primary' : 'text-gray-400' }}">
                     {{ $qrisEnabled ? 'Aktif' : 'Nonaktif' }}
                 </span>
             </label>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {{-- Form Fields --}}
-            <div class="lg:col-span-8 space-y-4">
+            <div class="lg:col-span-7 space-y-5">
                 <div>
-                    <label for="payment_qris_merchant_name" class="block text-xs font-semibold text-gray-700 mb-1">
+                    <label for="payment_qris_merchant_name" class="block text-xs font-semibold text-gray-700 mb-1.5">
                         Nama Merchant QRIS <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" id="payment_qris_merchant_name" name="payment_qris_merchant_name"
                            value="{{ old('payment_qris_merchant_name', $qrisMerchantName) }}"
                            placeholder="Contoh: KIOS MANDIRI YPKABK"
-                           class="w-full px-3 py-2 rounded-md border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition">
-                    <p class="text-[11px] text-gray-400 mt-1">Nama merchant yang tertera pada nota dan konfirmasi pembeli.</p>
+                           class="block w-full px-3.5 py-2.5 rounded-md border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition">
+                    <p class="text-[11px] text-gray-400 mt-1.5">Nama merchant yang tertera pada nota dan konfirmasi pembeli.</p>
                     @error('payment_qris_merchant_name')
                         <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div>
-                    <label for="payment_qris_base_string" class="block text-xs font-semibold text-gray-700 mb-1">
+                    <label for="payment_qris_base_string" class="block text-xs font-semibold text-gray-700 mb-1.5">
                         String Dasar QRIS EMVCo (Static Payload)
                     </label>
-                    <p class="text-[11px] text-gray-500 mb-1.5">
+                    <p class="text-[11px] leading-relaxed text-gray-500 mb-2">
                         Sistem secara otomatis menginjeksi nominal pesanan dinamis dan menghitung ulang checksum CRC16-CCITT pada setiap transaksi.
                     </p>
-                    <textarea id="payment_qris_base_string" name="payment_qris_base_string" rows="3"
+                    <textarea id="payment_qris_base_string" name="payment_qris_base_string" rows="5"
                               placeholder="00020101021126600016ID.CO.QRIS.WWW..."
-                              class="w-full px-3 py-2 rounded-md border border-gray-200 text-xs font-mono text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-none">{{ old('payment_qris_base_string', $qrisBaseString) }}</textarea>
+                              class="block w-full min-h-[140px] px-3.5 py-3 rounded-md border border-gray-200 text-xs leading-relaxed font-mono text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-y">{{ old('payment_qris_base_string', $qrisBaseString) }}</textarea>
                     @error('payment_qris_base_string')
                         <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
                     @enderror
@@ -116,21 +116,23 @@
             </div>
 
             {{-- Live Preview Box --}}
-            <div class="lg:col-span-4 bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col items-center justify-center text-center space-y-2">
-                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Pratinjau Kode QRIS</span>
-                <div class="w-36 h-36 bg-white p-2 rounded-lg border border-gray-200 flex items-center justify-center shadow-xs">
-                    <img src="{{ $previewQrUrl }}" alt="Preview QRIS" class="w-full h-full object-contain">
-                </div>
-                <div class="text-[11px] text-gray-500">
-                    <span class="font-semibold text-gray-700 block">{{ $qrisMerchantName }}</span>
-                    <span>Simulasi nominal otomatis Rp 10.000</span>
+            <div class="lg:col-span-5">
+                <div class="bg-gray-50 p-5 sm:p-6 rounded-xl border border-gray-200 flex flex-col items-center justify-center text-center min-h-[280px]">
+                    <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Pratinjau Kode QRIS</span>
+                    <div class="mt-4 w-44 h-44 sm:w-48 sm:h-48 bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-center shadow-sm">
+                        <img src="{{ $previewQrUrl }}" alt="Preview QRIS" class="w-full h-full object-contain">
+                    </div>
+                    <div class="mt-4 text-[11px] leading-relaxed text-gray-500 max-w-[260px]">
+                        <span class="font-semibold text-gray-800 block text-sm">{{ $qrisMerchantName }}</span>
+                        <span class="block mt-1">Simulasi nominal otomatis Rp 10.000</span>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="pt-4 border-t border-gray-100 flex justify-end">
             <button type="submit"
-                    class="px-5 py-2 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition shadow-sm min-h-[40px] cursor-pointer">
+                    class="px-5 py-2.5 rounded-md bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition shadow-sm min-h-[42px] cursor-pointer">
                 Simpan Pengaturan QRIS
             </button>
         </div>
@@ -153,13 +155,13 @@
             </div>
 
             {{-- Sakelar Status Global Transfer Bank --}}
-            <form method="POST" action="{{ route('admin.payment-settings.update-bank') }}" class="flex items-center gap-3">
+            <form method="POST" action="{{ route('admin.payment-settings.update-bank') }}" class="flex items-center gap-3 shrink-0 self-start sm:self-auto">
                 @csrf
                 @method('PUT')
-                <label class="relative inline-flex items-center cursor-pointer select-none">
-                    <input type="checkbox" name="payment_bank_enabled" value="1" onchange="this.form.submit()" class="sr-only peer" {{ $bankEnabled ? 'checked' : '' }}>
-                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-                    <span class="ml-3 text-xs font-bold {{ $bankEnabled ? 'text-primary' : 'text-gray-400' }}">
+                <label class="relative inline-flex items-center gap-3 cursor-pointer select-none">
+                    <input type="checkbox" name="payment_bank_enabled" value="1" onchange="this.form.submit()" class="peer absolute opacity-0 w-0 h-0" {{ $bankEnabled ? 'checked' : '' }}>
+                    <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    <span class="text-xs font-bold {{ $bankEnabled ? 'text-primary' : 'text-gray-400' }}">
                         {{ $bankEnabled ? 'Aktif' : 'Nonaktif' }}
                     </span>
                 </label>
